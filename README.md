@@ -10,58 +10,80 @@ A dashboard for exploring New York City taxi trips from January to June 2016.
 - An internet connection (for the maps and font)
 - `train.csv` from the assignment's `train.zip`
 
-## Setup
+## How to run the website on your computer
 
-Run every command from the project folder. On macOS or Linux, use `python3` if `python` is not found.
+The website is not hosted online. The data is too big: the raw file has about 1.46 million trips, and neither it nor the database is stored in this repository. Each person runs the website on their own computer by cleaning the data, building the database and starting the server.
 
-1. Get the code:
+Run every command from the project folder (the one containing this README). On macOS or Linux, use `python3` if `python` is not found.
 
-   ```
-   git clone https://github.com/Lovella-ntl/Urban_Mobility_Data_Explorer.git
-   cd Urban_Mobility_Data_Explorer
-   ```
+### 1. Get the code
 
-2. Create a virtual environment and activate it:
+```
+git clone https://github.com/Lovella-ntl/Urban_Mobility_Data_Explorer.git
+cd Urban_Mobility_Data_Explorer
+```
 
-   ```
-   python -m venv .venv
-   ```
+If you already cloned it, run `git pull` inside the project folder instead.
 
-   | System | Command |
-   |---|---|
-   | Windows PowerShell | `.venv\Scripts\Activate.ps1` |
-   | Windows Git Bash | `source .venv/Scripts/activate` |
-   | macOS or Linux | `source .venv/bin/activate` |
+### 2. Create a virtual environment and activate it
 
-3. Install the one package (Flask):
+```
+python -m venv .venv
+```
 
-   ```
-   python -m pip install -r backend/database/requirements.txt
-   ```
+| System | Command |
+|---|---|
+| Windows PowerShell | `.venv\Scripts\Activate.ps1` |
+| Windows Git Bash | `source .venv/Scripts/activate` |
+| macOS or Linux | `source .venv/bin/activate` |
 
-4. Put the raw data at `data/train/train.csv` (create the two folders).
+The terminal line then starts with `(.venv)`. Activate it again each time you open a new terminal.
 
-5. Clean the data. This writes `data/processed/`:
+### 3. Install Flask
 
-   ```
-   python backend/data_processing/clean.py
-   ```
+```
+python -m pip install -r backend/database/requirements.txt
+```
 
-6. Build the database. This writes `backend/database/urban_mobility.db`:
+### 4. Add the data
 
-   ```
-   python backend/database/load_data.py
-   ```
+Unzip the assignment's `train.zip`. In the project folder, create a folder `data`, a folder `train` inside it, and put `train.csv` there:
 
-7. Start the server. It runs both the backend and the frontend:
+```
+data/train/train.csv
+```
 
-   ```
-   python backend/api/app.py
-   ```
+### 5. Clean the data
 
-8. Open http://127.0.0.1:5000. Press `Ctrl+C` in the terminal to stop the server.
+```
+python backend/data_processing/clean.py
+```
 
-Steps 5 and 6 can take several minutes and are only needed once.
+This writes `data/processed/`. It ends by printing `Read 1,458,644 rows, kept 1,438,093, excluded 20,551` and the count for each reason.
+
+### 6. Build the database
+
+```
+python backend/database/load_data.py
+```
+
+This writes `backend/database/urban_mobility.db`. It ends by printing the row counts and `broken relationships: 0`.
+
+### 7. Start the server
+
+```
+python backend/api/app.py
+```
+
+This one command runs both the backend and the frontend. Keep the terminal open while you use the website.
+
+### 8. Open the website
+
+Go to http://127.0.0.1:5000. Do not open the HTML files directly or with VS Code Live Server, because the page then cannot load the data.
+
+Press `Ctrl+C` in the terminal to stop the server.
+
+Steps 1 to 6 are only needed once, and steps 5 and 6 can take several minutes. Next time, activate the virtual environment and start from step 7.
 
 ## Troubleshooting
 
@@ -71,6 +93,7 @@ Steps 5 and 6 can take several minutes and are only needed once.
 | `FileNotFoundError` for `train.csv` | Check that the file is at `data/train/train.csv`. |
 | `unable to open database file` | Run steps 5 and 6 first. |
 | PowerShell will not run the activation script | Run `Set-ExecutionPolicy -Scope Process RemoteSigned`, then activate again. |
+| `Could not load data` on the page | Start the server (step 7) and open http://127.0.0.1:5000, not port 5500. |
 | The page shows another or an older copy | Stop any other server using port 5000. |
 
 ## Dashboard pages
