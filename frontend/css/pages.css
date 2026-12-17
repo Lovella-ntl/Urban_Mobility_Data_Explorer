@@ -86,3 +86,5 @@
 @media (max-width: 600px) {
   [data-theme="light"] .hero { background: linear-gradient(rgba(5,27,43,.62), rgba(5,27,43,.4)), url("../assets/skyline.jpeg") center / cover no-repeat; }
 }
+/* compact figures in the map popup */
+.leaflet-popup-content table td { padding: 2px 12px 2px 0; border: 0; }

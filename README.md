@@ -77,12 +77,14 @@ Steps 5 and 6 can take several minutes and are only needed once.
 
 | Page | What it shows |
 |---|---|
-| Overview | Headline figures, trips by weekday, trip durations, busy areas and latest trips |
+| Overview | Headline figures, trips by weekday, trip durations, busy areas and latest trips; click the map to zoom into an area and see its figures |
 | Trip Explorer | Filter, sort and page through trips; view one on a map; download the page as CSV |
 | Time Analysis | Trips and average speed by hour, weekday and heatmap |
-| Location Analysis | Busiest pickup and drop-off areas, and pickup clusters |
+| Location Analysis | Busiest pickup and drop-off areas, and pickup clusters; click the map to zoom into an area and see its figures |
 | Data Insights | Three findings calculated from the selected period |
 | Dataset Info | The dataset, cleaning process, derived features and removed rows |
+
+To send feedback, use **Contact** in the footer or open the [feedback form](https://form.jotform.com/263506167392057).
 
 ## Data processing
 
@@ -141,3 +143,7 @@ SQLite. The schema is in [`backend/database/schema.sql`](backend/database/schema
 
 - [`top_zones.py`](backend/algorithms/top_zones.py): counts pickups per 500 m square with a hand-written hash table, then ranks the squares with a hand-written merge sort.
 - [`clusters.py`](backend/algorithms/clusters.py): groups the squares into hotspots with k-means.
+
+## Photo credits
+
+- Logo: Michelle Young / Untapped New York

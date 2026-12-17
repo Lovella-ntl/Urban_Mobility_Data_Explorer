@@ -10,8 +10,7 @@
     column("Explore", [["Overview", "index.html"], ["Trip Explorer", "trip-explorer.html"],
       ["Time Analysis", "time-analysis.html"], ["Location Analysis", "location-analysis.html"],
       ["Data Insights", "data-insights.html"]]),
-    column("Project", [["About the data", "dataset-info.html"], ["Documentation", CONFIG.REPO_URL + "#readme"],
-      ["Contact", CONFIG.REPO_URL + "/issues"], ["GitHub", CONFIG.REPO_URL]]),
+    column("Project", [["About the data", "dataset-info.html"], ["Contact", "https://form.jotform.com/263506167392057"], ["GitHub", CONFIG.REPO_URL]]),
     el("div", {}, [el("h3", {}, "The data"),
       el("p", {}, "New York City taxi trips, January to June 2016."),
       el("p", {}, "Distances are straight lines between pickup and drop-off.")]));

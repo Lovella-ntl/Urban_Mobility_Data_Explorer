@@ -3,9 +3,11 @@
   const map = MapView.create(document.getElementById("map"));
   let layers = [];
   const period = Filters.period(update);
+  MapView.explorable(map, period);
   const checked = (id) => document.getElementById(id).checked;
 
   function update() {
+    map?.clearArea();
     load(async () => {
       const k = document.getElementById("k").value;
       const pickups = await Api.get("/api/top-zones", { ...period(), k });
@@ -16,7 +18,7 @@
         { label: "Area centre", value: (z) => `${z.latitude}, ${z.longitude}` },
         { label: "Pickups", value: (z) => Format.number(z.trips) },
       ], pickups.slice(0, 10).map((z, i) => ({ ...z, rank: i + 1 })),
-      { onRow: (z) => map?.setView([z.latitude, z.longitude], 15) });
+      { onRow: (z) => map?.explore({ lat: z.latitude, lng: z.longitude }) });
       if (!map) return;
       layers.forEach((layer) => layer.remove());
       layers = [];

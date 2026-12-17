@@ -3,8 +3,10 @@
   const map = MapView.create(document.getElementById("map"));
   let zoneLayer;
   const period = Filters.period(update);
+  MapView.explorable(map, period);
 
   function update() {
+    map?.clearArea();
     load(async () => {
       const [summary, weekday, durations, recent, zones, hourly] = await Promise.all([
         Api.get("/api/summary", period()),
